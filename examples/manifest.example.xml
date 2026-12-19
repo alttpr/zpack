@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<zpack version="1.0"
+       xmlns="https://alttpr.com/zpack"
+       xmlns:bobrando="bob:zpack/bobsrandomizer">
+
+  <meta>
+    <name>Amazing sprite</name>
+    <author>Bob</author>
+    <version>9.1</version>
+    <game>Bob's Randomizer</game>
+    <properties>
+      <Awesomeness>10000</Awesomeness>
+      <Ugliness>-9999999</Ugliness>
+      <Bob>Bob</Bob>
+      <Frank>false</Frank>
+    </properties>
+  </meta>
+
+  <contents>
+    <file target="bobrando.player.gfx" author="Bob" name="Player Sprite" bobrando:compressed="true">bob.bin</file>
+
+    <choice target="bobrando.player.palette" bobrando:selection="random">
+      <hex name="Red">FF0000</hex>
+      <hex name="Green">00FF00</hex>
+      <hex name="Blue">0000FF</hex>
+    </choice>
+
+    <group>
+       <text target="bobrando.msg.first">FIRST</text>
+       <text target="bobrando.msg.second">SECOND</text>
+       <text target="bobrando.msg.third">THIRD</text>
+    </group>
+
+    <groupChoice>
+
+      <group name="One">
+        <text target="bobrando.spouse.girl-name">bobette</text>
+        <text target="bobrando.spouse.boy-name">bob</text>
+      </group>
+
+      <group name="Two">
+        <text target="bobrando.spouse.girl-name">bobina</text>
+        <text target="bobrando.spouse.boy-name">bobby</text>
+      </group>
+
+      <group name="Three">
+        <text target="bobrando.spouse.girl-name">boberella</text>
+        <text target="bobrando.spouse.boy-name">boblo</text>
+      </group>
+
+    </groupChoice>
+
+  </contents>
+
+</zpack>

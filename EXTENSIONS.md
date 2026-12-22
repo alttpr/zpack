@@ -13,11 +13,11 @@ This section provides recommendations to communities for designing a ZPack exten
 
 &#x274C; **DO NOT** duplicate or fork the ZPack schema.
 
-Such schema are non-compliant. Create a second schema only defining the extension attributes. Validate manifests against the base ZPack schema followed by any extensions. This is both simpler and future proof.
+Such schema are non-compliant. Create a second schema only defining the extension attributes. Validate manifests against the base ZPack schema followed by any extensions. This is simpler and future proof.
 
-&#x2705; **DO** declare a custom namespace, even if the need is not immediate.
+&#x2705; **DO** declare a custom extension namespace, even if the need is not immediate.
 
-&#x2705; **DO** choose a URL associated with the project for its custom namespace.
+&#x2705; **DO** choose a URL associated with the project for its extension namespace.
 
 Choose a stable URL owned by or associated with the target game or project. If there is no such URL, host the specification on a stable service such as GitHub and use its repository URL as the namespace.
 
@@ -30,9 +30,13 @@ The list below provides examples of strongly related games:
 - *Pokémon Red* and *Pokémon Blue* &ndash; Released as a pair. Nearly identical apart from some version exclusive content.
 - *The Legend of Zelda: Oracle of Ages* and *The Legend of Zelda: Oracle of Seasons* &ndash; Released as a pair to tell different parts of the same story. Playing both and trading secrets is required for full completion.
 
-&#x2705; **DO** use your project name in `Title Case` as the value for the meta `<game>` element.
+&#x2705; **DO** use your full project name in `Title Case` as the value for the meta `<game>` element.
 
 &#x2705; **DO** use `kebab-case` for extension attributes.
+
+&#x2705; **DO** provide examples and tests for extensions.
+
+Demonstrate how to use and validate extension attributes as clearly as possible.
 
 ### Target names
 
@@ -74,6 +78,10 @@ The table below provides recommended terms and abbreviations.
 | **`gfx.sheet-73`** | `gfx.misc-items` |
 | **`pal.spr.00`** | `pal.red-sprites` |
 
+&#x274C; **DO NOT** provide target aliases.
+
+Providing multiple names for the same target breaks schema validation and results in confusion.
+
 ### Payloads
 
 This subsection provides recommendations for specifying and documenting payloads so that both first-party and third-party developers stay in sync.
@@ -93,6 +101,12 @@ A well-designed tool should always verify payload size. If payload data is uncom
 &#x2705; **DO** document sizes in multiple formats.
 
 For example, if an image consists of 10 tiles that are 32 bytes each, clearly list 10 tiles and 320 bytes as the expected size.
+
+For images, include the physical dimensions of the image in pixels.
+
+&#x2705; **DO** document unused and omitted values.
+
+For example, single palettes in ROM data often omit index 0, which acts as transparency. Explicitly call this behavior out for payloads.
 
 &#x274C; **DO NOT** use base64 encoding.
 
@@ -120,7 +134,19 @@ Choose an escape format such as `\backslashes` or `[brackets]` to allow human-ty
 
 Provide a fallback for payloads that do not have a deterministic final size, such as those that need to be compressed before insertion.
 
+&#x2705; **DO** define default behavior for `choice` and `groupChoice`.
+
+Pick either a deterministic selection algorithm or explicitly call out selection as random.
+
+&#x2705; **DO** define deterministic target resolution rules for handling `groupChoice`.
+
+&#x2705; **DO** define a consistent padding and sentinel value contract.
+
 ## Tooling
+
+&#x2705; **DO** provide language-independent serializations of extension data.
+
+Provide a registry or dictionary in at least one established format such as JSON or YAML that implements the project's extension specification. This greatly reduces the barrier to writing new software.
 
 &#x2705; **DO** preserve all metadata when modifying a package.
 

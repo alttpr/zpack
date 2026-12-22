@@ -38,7 +38,15 @@ FILE.zpack
    └── ...
 ```
 
+### 2.1 Security
+
 Implementers shall be responsible for protecting users against known ZIP and XML attack vectors.
+
+The following recommendations are made:
+
+- Explicitly prohibit DTD processing and throw an exception if any definitions occur.
+- Reject all archive entries that do not match their header size exactly.
+- Set an extraction limit appropriate for the project. Choose a size around one order of magnitude larger than the average game file.
 
 ## 3 Manifest files
 

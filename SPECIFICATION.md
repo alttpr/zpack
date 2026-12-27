@@ -1,30 +1,67 @@
 # ZPack file specification
 
-## Introduction
+## 1 Introduction
 
 The ZPack file format provides a means of sharing and providing one or more modifications to an arbitrary game file in a manner that focuses on extensibility, ease of access, dynamic inclusion, and developer enforcement.
 
-### Purpose
+### 1.1 Purpose
 
-Existing formats provide either full change contracts or hyper-specific targets. ZPack aims to provide arbitrary, optional contracts grouped in a single container. The ZPack format does not seek to replace patch files for standalone projects; it intends to serve the niche of individual customization for projects such as randomizers.
+Existing formats provide either full change contracts or hyper-specific targets. ZPack aims to provide arbitrary, optional contracts grouped in a single container. ZPack does not seek to replace patch files for standalone projects; it intends to serve the niche of individual customization for projects such as randomizers.
 
-The ZPack format bundles modifications as declarative payloads, providing the following benefits:
+ZPack is designed with the following goals:
 
-- **Developer oversight** &ndash; modifications can be validated and rejected individually.
-- **User accessibility** &ndash; human-readable names decrease the technical knowledge required to create packages.
-- **Simpler consumption** &ndash; single-file packages are easy to share and upload; user interfaces are simplified.
-- **Future proofing** &ndash; packages remain valid across game versions; only applications that apply packages require an update.
+- **Developer oversight** &ndash; All control is explicitly given to developers, allowing changes to be validated and rejected individually.
+- **User accessibility** &ndash; Manifests are declarative trees with human-readable names to decrease the technical knowledge required to create packages.
+- **Developer accessibility** &ndash; ZPack builds on established formats with existing libraries in many modern programming languages.
+- **Simple consumption** &ndash; ZPacks are single-file packages. ZPacks are easy to share and upload; user interfaces are simplified.
+- **Future proofed** &ndash; Declarative names remain valid across game versions; only applications that apply packages require an update.
+- **Extensibility** &ndash; ZPack is designed so that other communities may adopt it as a format and extend the manifest with domain-specific annotations.
 
-## 1 Definitions
+## 1.2 Terminology and definitions
 
-- **asset** &ndash; content or file to be inserted
-- **consumer** &ndash; application that reads and/or applies ZPack files
-- **implementer** &ndash; application that generates ZPack files
-- **package** &ndash; `.zpack` file conforming to this specification
-- **payload** &ndash; declaration of asset
-- **user** &mdash; individual creating or applying packages via application
+### 1.2.1 ZPack definitions
 
-This specification uses the following XML terminology: **element**, **attribute**, **contents**.
+<dl>
+
+<dt>asset</dt>
+<dd>The content or file to be inserted.</dd>
+
+<dt>consumer</dt>
+<dd>An application that reads and/or applies ZPack files.</dd>
+
+<dt>implementer</dt>
+<dd>An application that generates ZPack files.</dd>
+
+<dt>package</dt>
+<dd>A <code>.zpack</code> file conforming to this specification.</dd>
+
+<dt>payload</dt>
+<dd>A declaration of an asset.</dd>
+
+<dt>user</dt>
+<dd>An individual creating or applying packages via application.</dd>
+
+</dl>
+
+### 1.2.2 XML terminology
+
+This specification uses the following XML terminology as per the [XML 1.0 Specification](https://www.w3.org/TR/xml/) and [Document Object Model (DOM) Level 3 Core Specification](https://www.w3.org/TR/DOM-Level-3-Core/glossary.html):
+
+***XML***\
+***attribute***\
+***child***\
+***children***\
+***content***\
+***descendant***\
+***element***\
+***name***\
+***namespace URI***\
+***namespace prefix***\
+***parent***\
+***root node***\
+***schema***\
+***sibling***\
+***token***
 
 ## 2 Implementation
 
@@ -50,9 +87,9 @@ The following recommendations are made:
 
 ## 3 Manifest files
 
-The manifest shall be an XML file named `manifest.xml` at the root of the archive. XML is chosen over other serialization formats for its expressive semantics and mature schema validation. A package must contain a manifest.
+The manifest shall be a well-formed XML file named `manifest.xml` at the root of the archive. XML is chosen over other serialization formats for its expressive semantics and mature schema validation. A package must contain a manifest.
 
-The root of a manifest file shall be a `zpack` element in the `https://alttpr.com/zpack` namespace (`xmlns="https://alttpr.com/zpack"`). The root must contain the `version` attribute. The `zpack` node may reference a published ZPack schema for said version.
+The root element of a manifest file shall be a `zpack` element in the `https://alttpr.com/zpack` namespace (`xmlns="https://alttpr.com/zpack"`). The root must contain the `version` attribute. The `zpack` node may reference a published ZPack schema for said version.
 
 The `zpack` element allows two elements as its children.
 
@@ -62,7 +99,7 @@ The manifest's `zpack` element must include the `meta` element which provides in
 
 The `meta` element must contain the following child elements:
 
-* `name` &ndash; the name of the package
+* `name` &ndash; the name of the package.
 
 The `meta` element may contain the following child elements:
 
@@ -91,7 +128,7 @@ The `meta` element may contain the following child elements:
 
 #### 3.1.1 name
 
-The `name` element shall contain a name for the package. This name should be concise and human-readable. The `name` element must be included.
+The `name` element shall contain a name for the package. This name should be concise and human-readable. The `name` element must be included. This element must not be empty nor consist only of white space.
 
 #### 3.1.2 author
 
@@ -101,7 +138,7 @@ The `author` element may be omitted.
 
 #### 3.1.3 version
 
-The `version` element shall contain a valid semantic or simplified versioning string of between 1 and 4 (inclusive) numeric strings separated by dots with an optional `v` or `V` prefix, optional `-` alphanumeric suffix, and/or optional `+` alphanumeric suffix.
+The `version` element shall contain a valid versioning string of between 1 and 4 (inclusive) numeric strings separated by dots with an optional `v` or `V` prefix, optional `-` alphanumeric suffix, and/or optional `+` alphanumeric suffix.
 
 The `version` element may be omitted.
 
@@ -148,7 +185,7 @@ Valid payload elements:
 
 #### 3.3.1 file
 
-The contents of a `file` element shall be a path relative to the `assets/` folder of the archive and read as binary data. The contents of a `file` element must not be empty.
+The content of a `file` element shall be a path relative to the `assets/` folder of the archive and read as binary data. The content of a `file` element must not be empty.
 
 > `<file>[path]</file>`
 
@@ -175,7 +212,7 @@ File paths must be rejected if they do not meet all the following criteria:
 
 #### 3.3.2 hex
 
-The contents of a `hex` element shall be ASCII-encoded bytes without spaces. The number of hexadecimal digits shall be even. The contents of a `hex` element must not be empty.
+The content of a `hex` element shall be ASCII-encoded bytes without spaces. The number of hexadecimal digits shall be even. The content of a `hex` element must not be empty.
 
 `<hex>[values]</hex>`
 
@@ -191,7 +228,7 @@ Hex elements should not be used for payloads larger than 64 bytes.
 
 #### 3.3.3 text
 
-The contents of a `text` element shall be text data for the consumer to parse. The contents of a `text` element may be empty.
+The content of a `text` element shall be text data for the consumer to parse. The content of a `text` element may be empty.
 
 `<text>[text]</text>`
 
@@ -246,7 +283,7 @@ The targets of children in a group element must be unique against the following:
 - Siblings of the same parent group
 - Children of siblings groups when the group is not the child of a `groupChoice`
 
-Groups may contain a `name` attribute to describe the contents within. This name should be concise and human-readable.
+Groups may contain a `name` attribute to describe the elements it contains. This name should be concise and human-readable.
 
 Groups must only contain payload elements and/or `choice` elements as children.
 
@@ -258,7 +295,7 @@ Groups selections must only contain `group` elements as children.
 
 Group selections may contain a `name` attribute to describe its options. This name should be concise and human-readable.
 
-The targets within a selectable group must be unique amongst said group's members, as well as payloads, choices, and descendents of groups at the same level as the enclosing group selection element.
+The targets within a selectable group must be unique amongst said group's members, as well as payloads, choices, and descendants of groups at the same level as the enclosing group selection element.
 
 In the following cases, target uniqueness cannot be enforced during manifest validation:
 
@@ -305,11 +342,11 @@ The target attribute of an item shall be standardized to the NCName XML Schema d
 * Must begin with a letter or underscore (`_`)
 * Must only include letters, numbers, underscores, hyphens, periods, and modifiers
 
-Target attributes must be unique among direct children of the contents element.
+Target attributes must be unique among children of the `contents` element.
 
 The ZPack specification does not define valid target values and leaves derived formats to individual projects.
 
-An absolute payload is a payload element that is a direct child of a `contents` or `group` element. Absolute payload elements must include the `target` attribute.
+An absolute payload is a payload element that is a child of a `contents` or `group` element. Absolute payload elements must include the `target` attribute.
 
 ## 4 Assets
 
@@ -321,7 +358,7 @@ File assets shall be stored as binary data irrespective of their intended format
 
 ## 5 Extensions
 
-The descendents of the contents element may be extended with custom extension attributes. Extension attributes must be scoped explicitly to a namespace. No-namespace attributes shall be considered reserved.
+The descendants of the `contents` element may be extended with custom extension attributes. Extension attributes must be scoped explicitly to a namespace. No-namespace attributes shall be considered reserved.
 
 The namespace name `https://alttpr.com/zpack` and prefix 'zpack' shall be reserved. The URI shall not be interpreted as an indication of target game or project. `alttpr` is chosen as the organization that designed the format.
 

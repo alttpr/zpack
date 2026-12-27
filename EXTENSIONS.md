@@ -88,7 +88,7 @@ This subsection provides recommendations for specifying and documenting payloads
 
 &#x2705; **DO** prefer the canonical byte representation of data when using `<hex>` payload elements.
 
-For example, a SNES game target should supply palette colors as 16-bit words (4 characters).
+For example, a SNES game target should supply palette colors as little-endian 16-bit words (4 characters).
 
 &#x2139; **CONSIDER** allowing `file` as an alternative for every payload.
 

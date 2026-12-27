@@ -68,6 +68,12 @@
     </xs:restriction>
   </xs:simpleType>
 
+  <xs:simpleType name="NonEmptyToken">
+    <xs:restriction base="xs:token">
+      <xs:minLength value="1" />
+    </xs:restriction>
+  </xs:simpleType>
+
   <xs:attributeGroup name="NameAttribute">
     <xs:attribute name="name" type="xs:token" use="optional" />
   </xs:attributeGroup>
@@ -192,7 +198,7 @@
 
   <xs:complexType name="PackageMetaType">
     <xs:all>
-      <xs:element name="name"        type="xs:token" />
+      <xs:element name="name"        type="NonEmptyToken" />
       <xs:element name="author"      type="xs:token"                minOccurs="0" />
       <xs:element name="version"     type="VersionType"             minOccurs="0" />
       <xs:element name="game"        type="xs:token"                minOccurs="0" />

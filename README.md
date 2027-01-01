@@ -6,7 +6,7 @@ This file format was created out of necessity by the Zelda 3 Randomizer developm
 
 The major selling point of ZPack is that it gives developers control over patching while also giving end users power over customization. To use one of the primary problems it intends to solve as an example: it would be useful to give randomizer players the ability to upload files for custom graphics. Handling an arbitrary number of uploads is undesirable for both the user and the developer. Allowing IPS or BPS patching opens the door for unwanted changes that compromise the integrity of the generated game. ZPack addresses both of these issues by collecting changes and turning them into declarative requests.
 
-Currently, this is not a complete format by design. Target keys are intentionally omitted so that this specification may serve as a template for any project that wants to borrow the same structure with custom targets.
+This is an incomplete format by design. Target keys are intentionally omitted so that this specification may serve as a base for any project that wants to borrow the format with their own custom targets.
 
 ## For developers
 

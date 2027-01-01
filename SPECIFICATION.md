@@ -281,7 +281,7 @@ The targets of children in a group element must be unique against the following:
 
 - Payloads and payload selections that are siblings of the parent group
 - Siblings of the same parent group
-- Children of siblings groups when the group is not the child of a `groupChoice`
+- Children of sibling groups when the group is not the child of a `groupChoice`
 
 Groups may contain a `name` attribute to describe the elements it contains. This name should be concise and human-readable.
 
@@ -370,4 +370,4 @@ The namespace name `https://alttpr.com/zpack` and prefix 'zpack' shall be reserv
 
 Tool-makers and communities shall be responsible for defining and adjudicating extension namespaces and attributes contained therein. Guidelines on creating and specifying an extension are provided in [EXTENSIONS.md](EXTENSIONS.md).
 
-Extensions to attributes shall be allowed only via creation of a ancilliary schema. Extensions must not fork or copy then modify the base ZPack schema. Doing so shall be considered a separate format and must be considered non-compliant with this specification.
+Extensions to attributes shall be allowed only via creation of an ancilliary schema. Extensions must not fork or copy then modify the base ZPack schema. Doing so shall be considered a separate format and must be considered non-compliant with this specification.
